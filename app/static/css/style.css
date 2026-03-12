@@ -1,0 +1,183 @@
+.bg-navy {
+    background-color: #003366 !important;
+}
+
+.card-stat {
+    border-left: 4px solid;
+    transition: transform 0.2s;
+}
+.card-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card-stat.border-success { border-left-color: #28a745; }
+.card-stat.border-warning { border-left-color: #ffc107; }
+.card-stat.border-danger { border-left-color: #dc3545; }
+.card-stat.border-primary { border-left-color: #003366; }
+.card-stat.border-info { border-left-color: #17a2b8; }
+
+.risk-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.risk-GREEN { background-color: #28a745; color: white; }
+.risk-AMBER { background-color: #ffc107; color: #333; }
+.risk-RED { background-color: #dc3545; color: white; }
+
+.caat-score {
+    font-size: 2rem;
+    font-weight: 700;
+}
+.caat-score.score-high { color: #28a745; }
+.caat-score.score-medium { color: #ffc107; }
+.caat-score.score-low { color: #dc3545; }
+
+.check-card {
+    border-left: 4px solid;
+    margin-bottom: 10px;
+}
+.check-card.status-pass { border-left-color: #28a745; }
+.check-card.status-fail { border-left-color: #dc3545; }
+.check-card.status-warning { border-left-color: #ffc107; }
+
+.alert-severity-CRITICAL { border-left: 4px solid #dc3545; }
+.alert-severity-HIGH { border-left: 4px solid #fd7e14; }
+.alert-severity-MEDIUM { border-left: 4px solid #ffc107; }
+.alert-severity-LOW { border-left: 4px solid #6c757d; }
+
+.table th {
+    background-color: #003366;
+    color: white;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.sample-data {
+    background-color: #f8f9fa;
+    border: 1px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.sample-data code {
+    background-color: #e9ecef;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.85rem;
+}
+
+.navbar-dark .nav-link {
+    color: rgba(255,255,255,0.8) !important;
+}
+.navbar-dark .nav-link:hover {
+    color: white !important;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Compliance Footer ── */
+.compliance-footer {
+    background: #f8f9fa;
+    border-top: 3px solid #003366;
+}
+
+.compliance-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.compliance-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px 5px 6px;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #495057;
+    white-space: nowrap;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    text-decoration: none;
+}
+
+.compliance-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    border-color: #adb5bd;
+    color: #212529;
+}
+
+.compliance-pill .pill-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+/* Pill colour variants */
+.pill-icon.c-iso      { background: #0d6efd; }
+.pill-icon.c-agsa     { background: #198754; }
+.pill-icon.c-treasury { background: #003366; }
+.pill-icon.c-cipc     { background: #6f42c1; }
+.pill-icon.c-bbbee    { background: #d63384; }
+.pill-icon.c-sanas    { background: #fd7e14; }
+.pill-icon.c-mfma     { background: #0dcaf0; color: #003366; }
+.pill-icon.c-popia    { background: #dc3545; }
+.pill-icon.c-scm      { background: #20c997; }
+
+.footer-divider {
+    width: 60px;
+    height: 2px;
+    background: #003366;
+    margin: 0 auto 10px auto;
+    border: none;
+    opacity: 0.4;
+}
+
+.footer-bottom {
+    background: #003366;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.75rem;
+}
+
+.footer-bottom a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    color: white;
+    text-decoration: underline;
+}

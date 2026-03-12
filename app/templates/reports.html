@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Reports - SBDM Vetting System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-file-earmark-pdf"></i> Reports</h2>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-download"></i> Completed Vetting Reports
+    </div>
+    <div class="card-body">
+        <p class="text-muted mb-3">
+            Download PDF reports for completed vetting checks. Reports include full vetting details,
+            check results, risk assessment, and CAAT score breakdown.
+        </p>
+    </div>
+    <div class="card-body p-0">
+        {% if vettings %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Vetting ID</th>
+                        <th>Type</th>
+                        <th>Entity</th>
+                        <th>Risk Level</th>
+                        <th>CAAT Score</th>
+                        <th>Completed</th>
+                        <th class="text-end">Download</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for v in vettings %}
+                    <tr>
+                        <td>
+                            <a href="/{% if v.request_type == 'supplier' %}suppliers{% else %}employees{% endif %}/results/{{ v.id }}" class="text-decoration-none">
+                                <small>#VET-{{ '%04d' % v.id }}</small>
+                            </a>
+                        </td>
+                        <td>
+                            {% if v.request_type == 'supplier' %}
+                                <span class="badge bg-primary"><i class="bi bi-building"></i> Supplier</span>
+                            {% else %}
+                                <span class="badge bg-info"><i class="bi bi-person-badge"></i> Employee</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if v.supplier %}
+                                <i class="bi bi-building text-primary"></i> {{ v.supplier.company_name }}
+                            {% elif v.employee %}
+                                <i class="bi bi-person-circle text-info"></i> {{ v.employee.full_name }}
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if v.risk_level == 'GREEN' %}
+                                <span class="badge" style="background-color: #28a745;">
+                                    <i class="bi bi-check-circle"></i> GREEN
+                                </span>
+                            {% elif v.risk_level == 'AMBER' %}
+                                <span class="badge" style="background-color: #ffc107; color: #212529;">
+                                    <i class="bi bi-exclamation-triangle"></i> AMBER
+                                </span>
+                            {% elif v.risk_level == 'RED' %}
+                                <span class="badge" style="background-color: #dc3545;">
+                                    <i class="bi bi-x-octagon"></i> RED
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ v.risk_level or 'N/A' }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if v.caat_score is not none %}
+                                <span class="fw-bold
+                                    {% if v.caat_score <= 30 %}text-success
+                                    {% elif v.caat_score <= 60 %}text-warning
+                                    {% else %}text-danger{% endif %}">
+                                    {{ v.caat_score }}/100
+                                </span>
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <small class="text-muted">
+                                {% if v.completed_at %}
+                                    {{ v.completed_at.strftime('%Y-%m-%d %H:%M') }}
+                                {% else %}
+                                    {{ v.created_at.strftime('%Y-%m-%d %H:%M') }}
+                                {% endif %}
+                            </small>
+                        </td>
+                        <td class="text-end">
+                            <a href="/reports/download/{{ v.id }}" class="btn btn-sm btn-danger" title="Download PDF Report">
+                                <i class="bi bi-file-earmark-pdf"></i> Download PDF
+                            </a>
+                            <a href="/{% if v.request_type == 'supplier' %}suppliers{% else %}employees{% endif %}/results/{{ v.id }}" class="btn btn-sm btn-outline-primary" title="View Results">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-file-earmark-x display-1"></i>
+            <h5 class="mt-3">No completed reports</h5>
+            <p>There are no completed vetting reports available for download. Complete a vetting check first.</p>
+            <a href="/suppliers/vet" class="btn btn-primary me-2">
+                <i class="bi bi-building"></i> Vet Supplier
+            </a>
+            <a href="/employees/vet" class="btn btn-info text-white">
+                <i class="bi bi-person-badge"></i> Vet Employee
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if vettings %}
+<div class="mt-3 text-muted small">
+    <i class="bi bi-info-circle"></i> Showing {{ vettings|length }} completed report(s) available for download.
+</div>
+{% endif %}
+{% endblock %}

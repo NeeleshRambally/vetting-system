@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SBDM Vetting System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+    <span class="text-muted">Welcome back, {{ user.full_name }}</span>
+</div>
+
+<!-- Summary Stats Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 text-primary mb-2">
+                    <i class="bi bi-building"></i>
+                </div>
+                <h3 class="fw-bold mb-0">{{ total_suppliers }}</h3>
+                <p class="text-muted mb-0">Total Suppliers</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 text-info mb-2">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+                <h3 class="fw-bold mb-0">{{ total_employees }}</h3>
+                <p class="text-muted mb-0">Total Employees</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 text-secondary mb-2">
+                    <i class="bi bi-clipboard-check"></i>
+                </div>
+                <h3 class="fw-bold mb-0">{{ total_vettings }}</h3>
+                <p class="text-muted mb-0">Total Vettings</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 text-danger mb-2">
+                    <i class="bi bi-bell-fill"></i>
+                </div>
+                <h3 class="fw-bold mb-0">{{ alert_stats.unread }}</h3>
+                <p class="text-muted mb-0">Unread Alerts</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Risk Distribution -->
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-building"></i> Supplier Risk Distribution
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="rounded-3 p-3" style="background-color: rgba(40,167,69,0.1);">
+                            <h4 class="fw-bold mb-0" style="color: #28a745;">{{ risk_distribution.suppliers.GREEN|default(0) }}</h4>
+                            <span class="badge" style="background-color: #28a745;">GREEN</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="rounded-3 p-3" style="background-color: rgba(255,193,7,0.1);">
+                            <h4 class="fw-bold mb-0" style="color: #ffc107;">{{ risk_distribution.suppliers.AMBER|default(0) }}</h4>
+                            <span class="badge" style="background-color: #ffc107; color: #212529;">AMBER</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="rounded-3 p-3" style="background-color: rgba(220,53,69,0.1);">
+                            <h4 class="fw-bold mb-0" style="color: #dc3545;">{{ risk_distribution.suppliers.RED|default(0) }}</h4>
+                            <span class="badge" style="background-color: #dc3545;">RED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-person-badge"></i> Employee Risk Distribution
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="rounded-3 p-3" style="background-color: rgba(40,167,69,0.1);">
+                            <h4 class="fw-bold mb-0" style="color: #28a745;">{{ risk_distribution.employees.GREEN|default(0) }}</h4>
+                            <span class="badge" style="background-color: #28a745;">GREEN</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="rounded-3 p-3" style="background-color: rgba(255,193,7,0.1);">
+                            <h4 class="fw-bold mb-0" style="color: #ffc107;">{{ risk_distribution.employees.AMBER|default(0) }}</h4>
+                            <span class="badge" style="background-color: #ffc107; color: #212529;">AMBER</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="rounded-3 p-3" style="background-color: rgba(220,53,69,0.1);">
+                            <h4 class="fw-bold mb-0" style="color: #dc3545;">{{ risk_distribution.employees.RED|default(0) }}</h4>
+                            <span class="badge" style="background-color: #dc3545;">RED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alert Stats Bar -->
+<div class="row g-3 mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-bell"></i> Alert Summary</span>
+                <a href="/alerts/" class="btn btn-sm btn-outline-primary">View All Alerts</a>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col">
+                        <h5 class="fw-bold mb-0">{{ alert_stats.total }}</h5>
+                        <small class="text-muted">Total</small>
+                    </div>
+                    <div class="col">
+                        <h5 class="fw-bold text-primary mb-0">{{ alert_stats.unread }}</h5>
+                        <small class="text-muted">Unread</small>
+                    </div>
+                    <div class="col">
+                        <h5 class="fw-bold text-warning mb-0">{{ alert_stats.unresolved }}</h5>
+                        <small class="text-muted">Unresolved</small>
+                    </div>
+                    <div class="col">
+                        <h5 class="fw-bold mb-0"><span class="badge bg-danger">{{ alert_stats.critical }}</span></h5>
+                        <small class="text-muted">Critical</small>
+                    </div>
+                    <div class="col">
+                        <h5 class="fw-bold mb-0"><span class="badge bg-warning text-dark">{{ alert_stats.high }}</span></h5>
+                        <small class="text-muted">High</small>
+                    </div>
+                    <div class="col">
+                        <h5 class="fw-bold mb-0"><span class="badge bg-info">{{ alert_stats.medium }}</span></h5>
+                        <small class="text-muted">Medium</small>
+                    </div>
+                    <div class="col">
+                        <h5 class="fw-bold mb-0"><span class="badge bg-secondary">{{ alert_stats.low }}</span></h5>
+                        <small class="text-muted">Low</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Vettings & Recent Alerts -->
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-clipboard-check"></i> Recent Vettings</span>
+                <a href="/history/" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_vettings %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Entity</th>
+                                <th>Risk</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for v in recent_vettings %}
+                            <tr>
+                                <td><small class="text-muted">#VET-{{ '%04d' % v.id }}</small></td>
+                                <td>
+                                    {% if v.request_type == 'supplier' %}
+                                        <span class="badge bg-primary"><i class="bi bi-building"></i> Supplier</span>
+                                    {% else %}
+                                        <span class="badge bg-info"><i class="bi bi-person-badge"></i> Employee</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if v.supplier %}
+                                        {{ v.supplier.company_name }}
+                                    {% elif v.employee %}
+                                        {{ v.employee.full_name }}
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if v.risk_level == 'GREEN' %}
+                                        <span class="badge" style="background-color: #28a745;">GREEN</span>
+                                    {% elif v.risk_level == 'AMBER' %}
+                                        <span class="badge" style="background-color: #ffc107; color: #212529;">AMBER</span>
+                                    {% elif v.risk_level == 'RED' %}
+                                        <span class="badge" style="background-color: #dc3545;">RED</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ v.risk_level or 'PENDING' }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if v.status == 'completed' %}
+                                        <span class="badge bg-success"><i class="bi bi-check-circle"></i> Completed</span>
+                                    {% elif v.status == 'pending' %}
+                                        <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Pending</span>
+                                    {% elif v.status == 'failed' %}
+                                        <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Failed</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ v.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td><small>{{ v.created_at.strftime('%Y-%m-%d %H:%M') }}</small></td>
+                                <td>
+                                    <a href="/{% if v.request_type == 'supplier' %}suppliers{% else %}employees{% endif %}/results/{{ v.id }}" class="btn btn-sm btn-outline-primary" title="View Results">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-clipboard display-4"></i>
+                    <p class="mt-2">No vettings performed yet.</p>
+                    <a href="/suppliers/vet" class="btn btn-primary btn-sm me-2"><i class="bi bi-building"></i> Vet Supplier</a>
+                    <a href="/employees/vet" class="btn btn-info btn-sm text-white"><i class="bi bi-person-badge"></i> Vet Employee</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-bell"></i> Recent Alerts</span>
+                <a href="/alerts/" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_alerts %}
+                <div class="list-group list-group-flush">
+                    {% for alert in recent_alerts %}
+                    <div class="list-group-item list-group-item-action border-start border-4
+                        {% if alert.severity == 'CRITICAL' %} border-danger
+                        {% elif alert.severity == 'HIGH' %} border-warning
+                        {% elif alert.severity == 'MEDIUM' %} border-info
+                        {% else %} border-secondary{% endif %}">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="badge
+                                    {% if alert.severity == 'CRITICAL' %}bg-danger
+                                    {% elif alert.severity == 'HIGH' %}bg-warning text-dark
+                                    {% elif alert.severity == 'MEDIUM' %}bg-info
+                                    {% else %}bg-secondary{% endif %} me-1">
+                                    {{ alert.severity }}
+                                </span>
+                                <strong>{{ alert.title }}</strong>
+                                <p class="mb-0 mt-1 small text-muted">{{ alert.description|truncate(100) }}</p>
+                            </div>
+                        </div>
+                        <small class="text-muted"><i class="bi bi-clock"></i> {{ alert.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-bell-slash display-4"></i>
+                    <p class="mt-2">No alerts at this time.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-lightning"></i> Quick Actions
+            </div>
+            <div class="card-body">
+                <a href="/suppliers/vet" class="btn btn-primary me-2">
+                    <i class="bi bi-building"></i> Vet New Supplier
+                </a>
+                <a href="/employees/vet" class="btn btn-info text-white me-2">
+                    <i class="bi bi-person-badge"></i> Vet New Employee
+                </a>
+                <a href="/reports/" class="btn btn-outline-secondary me-2">
+                    <i class="bi bi-file-earmark-pdf"></i> Download Reports
+                </a>
+                <a href="/alerts/" class="btn btn-outline-danger">
+                    <i class="bi bi-bell"></i> Manage Alerts
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

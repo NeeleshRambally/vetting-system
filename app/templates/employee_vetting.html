@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}Employee Vetting - SBDM Vetting System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex align-items-center mb-4">
+            <a href="/" class="btn btn-outline-secondary btn-sm me-3"><i class="bi bi-arrow-left"></i> Back</a>
+            <h2 class="mb-0"><i class="bi bi-person-badge"></i> Employee Vetting</h2>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> <strong>Error:</strong> {{ error }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endif %}
+
+        <!-- Vetting Form -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-info text-white fw-semibold">
+                <i class="bi bi-search"></i> New Employee Check
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3">
+                    Enter the employee details below to perform a comprehensive conflict of interest check.
+                    The system will verify company directorships, property ownership, financial interests, and
+                    family relationships with municipal suppliers.
+                </p>
+                <form method="POST" action="/employees/vet" id="employeeVetForm">
+                    <div class="mb-3">
+                        <label for="id_number" class="form-label fw-semibold">
+                            <i class="bi bi-person-vcard"></i> SA ID Number
+                        </label>
+                        <input type="text" class="form-control form-control-lg" id="id_number"
+                               name="id_number" placeholder="e.g. 8501015800085"
+                               required minlength="13" maxlength="13" pattern="\d{13}"
+                               title="South African ID number must be exactly 13 digits">
+                        <div class="form-text">13-digit South African Identity Number</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="full_name" class="form-label fw-semibold">
+                            <i class="bi bi-person"></i> Full Name
+                        </label>
+                        <input type="text" class="form-control" id="full_name"
+                               name="full_name" placeholder="e.g. Sipho Nkosi"
+                               required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="department" class="form-label fw-semibold">
+                                <i class="bi bi-diagram-3"></i> Department
+                            </label>
+                            <input type="text" class="form-control" id="department"
+                                   name="department" placeholder="e.g. Supply Chain Management"
+                                   required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="position" class="form-label fw-semibold">
+                                <i class="bi bi-briefcase"></i> Position
+                            </label>
+                            <input type="text" class="form-control" id="position"
+                                   name="position" placeholder="e.g. Senior Manager"
+                                   required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-info text-white btn-lg w-100">
+                        <i class="bi bi-shield-check"></i> Run Vetting Check
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- What Gets Checked -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-list-check"></i> What Gets Checked
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> Company Directorship Verification
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> Property Ownership Records
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> Financial Interest Declarations
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> Family & Spouse Relationship Screening
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> Supplier Conflict of Interest Check
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> CAAT Risk Score Calculation
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample ID Numbers -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light fw-semibold">
+                <i class="bi bi-info-circle"></i> Sample ID Numbers (Demo)
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-3">
+                    Use the following sample IDs to test different vetting scenarios:
+                </p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID Number</th>
+                                <th>Name</th>
+                                <th>Expected Result</th>
+                                <th>Risk Level</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>8501015800085</code></td>
+                                <td>Sipho Nkosi</td>
+                                <td>Has company directorship &amp; property</td>
+                                <td><span class="badge" style="background-color: #ffc107; color: #212529;">AMBER</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="fillForm('8501015800085','Sipho Nkosi','Supply Chain Management','Senior Manager')">
+                                        <i class="bi bi-clipboard"></i> Use
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>9002025800086</code></td>
+                                <td>Mandla Khumalo</td>
+                                <td>Multiple companies &amp; properties</td>
+                                <td><span class="badge" style="background-color: #dc3545;">RED</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="fillForm('9002025800086','Mandla Khumalo','Finance','CFO')">
+                                        <i class="bi bi-clipboard"></i> Use
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>7803035800087</code></td>
+                                <td>—</td>
+                                <td>Clean - no issues found</td>
+                                <td><span class="badge" style="background-color: #28a745;">GREEN</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="fillForm('7803035800087','Thandi Mokoena','Administration','Clerk')">
+                                        <i class="bi bi-clipboard"></i> Use
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function fillForm(idNumber, fullName, department, position) {
+    document.getElementById('id_number').value = idNumber;
+    document.getElementById('full_name').value = fullName;
+    document.getElementById('department').value = department;
+    document.getElementById('position').value = position;
+}
+</script>
+{% endblock %}

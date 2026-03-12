@@ -1,0 +1,32 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Database
+vetting.db
+
+# Sensitive files
+cookies.txt
+.env
+
+# Test artifacts
+test_report.pdf
+test.pdf
+test2.pdf
+emp_result.html
+sup_result.html

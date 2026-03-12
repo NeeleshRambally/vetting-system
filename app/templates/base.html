@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SBDM Vetting System{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    {% if user %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-navy">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-shield-check"></i> SBDM Vetting System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-building"></i> Supplier Vetting
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/suppliers/vet">New Supplier Check</a></li>
+                            <li><a class="dropdown-item" href="/suppliers">View All Suppliers</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-badge"></i> Employee Vetting
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/employees/vet">New Employee Check</a></li>
+                            <li><a class="dropdown-item" href="/employees">View All Employees</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/alerts/"><i class="bi bi-bell"></i> Alerts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/history/"><i class="bi bi-clock-history"></i> History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reports/"><i class="bi bi-file-earmark-pdf"></i> Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/analytics/"><i class="bi bi-graph-up"></i> Analytics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about"><i class="bi bi-info-circle"></i> About</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <span class="nav-link text-light">
+                            <i class="bi bi-person-circle"></i> {{ user.full_name }} ({{ user.role }})
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="container-fluid py-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Compliance & Standards Footer -->
+    <footer class="compliance-footer mt-5 pt-3 pb-0">
+        <div class="container-fluid px-4">
+            <!-- Heading -->
+            <div class="text-center mb-2">
+                <span class="text-uppercase fw-bold text-muted" style="letter-spacing:1.5px; font-size:0.65rem;">Aligned Standards &amp; Compliance Frameworks</span>
+                <hr class="footer-divider mt-1">
+            </div>
+
+            <!-- Inline pill badges — single horizontal row -->
+            <ul class="compliance-strip mb-3">
+                <li class="compliance-pill">
+                    <span class="pill-icon c-iso"><i class="bi bi-shield-lock-fill"></i></span> ISO 27001
+                </li>
+                <li class="compliance-pill">
+                    <span class="pill-icon c-agsa"><i class="bi bi-clipboard-data-fill"></i></span> AGSA CAAT
+                </li>
+                <li class="compliance-pill">
+                    <span class="pill-icon c-treasury"><i class="bi bi-bank2"></i></span> National Treasury
+                </li>
+                <li class="compliance-pill">
+                    <span class="pill-icon c-cipc"><i class="bi bi-building-check"></i></span> CIPC
+                </li>
+                <li class="compliance-pill">
+                    <span class="pill-icon c-bbbee"><i class="bi bi-people-fill"></i></span> B-BBEE
+                </li>
+                <li class="compliance-pill">
+                    <span class="pill-icon c-sanas"><i class="bi bi-patch-check-fill"></i></span> SANAS
+                </li>
+                <li class="compliance-pill">
+                    <span class="pill-icon c-mfma"><i class="bi bi-file-earmark-ruled-fill"></i></span> MFMA
+                </li>
+                <li class="compliance-pill">
+                    <span class="pill-icon c-popia"><i class="bi bi-lock-fill"></i></span> POPIA
+                </li>
+                <li class="compliance-pill">
+                    <span class="pill-icon c-scm"><i class="bi bi-diagram-3-fill"></i></span> SCM Regs
+                </li>
+            </ul>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="footer-bottom text-center py-3">
+            <div class="container-fluid">
+                <strong>Sarah Baartman District Municipality</strong> &nbsp;|&nbsp; Conflict of Interest Vetting &amp; Monitoring System v1.0
+                <br>
+                32 Govan Mbeki Avenue, Gqeberha, 6001 &nbsp;|&nbsp; Tel: 041 508 7007
+                &nbsp;|&nbsp; <a href="https://sarahbaartman.co.za">sarahbaartman.co.za</a>
+                &nbsp;|&nbsp; <a href="/about">About This System</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

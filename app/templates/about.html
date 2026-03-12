@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+{% block title %}About - SBDM Vetting System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+
+        <!-- Page Header -->
+        <div class="text-center mb-5">
+            <div class="mb-3">
+                <span style="font-size:3.5rem; color:#003366;"><i class="bi bi-shield-check"></i></span>
+            </div>
+            <h2 class="fw-bold" style="color:#003366;">Conflict of Interest Vetting &amp; Monitoring System</h2>
+            <p class="lead text-muted">Sarah Baartman District Municipality</p>
+            <span class="badge bg-primary px-3 py-2">Version 1.0</span>
+            <span class="badge bg-secondary px-3 py-2 ms-1">Bid No. 34/2025</span>
+        </div>
+
+        <!-- Purpose -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-bullseye" style="color:#003366;"></i> Purpose
+            </div>
+            <div class="card-body">
+                <p class="mb-2">
+                    This system provides a <strong>proactive digital tool</strong> to identify and manage potential conflicts
+                    of interest between Municipal officials and prospective suppliers at the procurement stage.
+                </p>
+                <p class="mb-0">
+                    It was developed in accordance with <strong>Bid No. 34/2025</strong> &mdash; <em>"Procurement of Vetting and
+                    Monitoring Solution for a Conflict of Interest for a Period of Three Years (36 Months)"</em> &mdash; issued
+                    by the Sarah Baartman District Municipality.
+                </p>
+            </div>
+        </div>
+
+        <!-- Legislative Framework -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-book" style="color:#003366;"></i> Legislative &amp; Regulatory Framework
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr><th style="width:40%;">Framework</th><th>Relevance</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Municipal Systems Act 32 of 2000</strong></td>
+                                <td>Governs local government administration, including SCM obligations</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MFMA (Act 56 of 2003)</strong></td>
+                                <td>Municipal Finance Management Act &mdash; financial governance framework</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MSCM Regulations, Reg. 38(1)(g)</strong></td>
+                                <td>Mandates measures to combat abuse within the supply chain management system</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NT Instruction Note 9 of 2009/2010</strong></td>
+                                <td>Regulates bids submitted by state employees or persons connected to them</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Preferential Procurement Policy Framework Act</strong></td>
+                                <td>80/20 preference point system, B-BBEE, and locality scoring</td>
+                            </tr>
+                            <tr>
+                                <td><strong>POPIA (Act 4 of 2013)</strong></td>
+                                <td>Protection of Personal Information &mdash; governs processing of personal data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compliance & Standards -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-patch-check" style="color:#003366;"></i> Compliance &amp; Standards Alignment
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="border rounded-3 p-3 h-100">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="pill-icon c-iso me-2" style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;"><i class="bi bi-shield-lock-fill"></i></span>
+                                <strong>ISO 27001</strong>
+                            </div>
+                            <p class="small text-muted mb-0">Information Security Management System. Ensures confidentiality, integrity, and availability of vetting data. Mandatory accreditation per bid requirements.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded-3 p-3 h-100">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="pill-icon c-agsa me-2" style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;"><i class="bi bi-clipboard-data-fill"></i></span>
+                                <strong>AGSA CAAT</strong>
+                            </div>
+                            <p class="small text-muted mb-0">Auditor-General South Africa Computer Assisted Audit Techniques. Risk scoring methodology aligns with CAAT scoring to ensure audit-ready reporting.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded-3 p-3 h-100">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="pill-icon c-treasury me-2" style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;"><i class="bi bi-bank2"></i></span>
+                                <strong>National Treasury</strong>
+                            </div>
+                            <p class="small text-muted mb-0">Integrates with the Central Supplier Database (CSD) and e-Tender portal. Checks the National Treasury Restricted Supplier List for blacklisted entities.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded-3 p-3 h-100">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="pill-icon c-cipc me-2" style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;"><i class="bi bi-building-check"></i></span>
+                                <strong>CIPC</strong>
+                            </div>
+                            <p class="small text-muted mb-0">Companies and Intellectual Property Commission. Verifies company registration, status, directorship structures, and beneficial ownership.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded-3 p-3 h-100">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="pill-icon c-bbbee me-2" style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;"><i class="bi bi-people-fill"></i></span>
+                                <strong>B-BBEE</strong>
+                            </div>
+                            <p class="small text-muted mb-0">Broad-Based Black Economic Empowerment. Supports preferential procurement compliance with status level verification via SANAS-accredited agencies.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded-3 p-3 h-100">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="pill-icon c-sanas me-2" style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;"><i class="bi bi-patch-check-fill"></i></span>
+                                <strong>SANAS</strong>
+                            </div>
+                            <p class="small text-muted mb-0">South African National Accreditation System. B-BBEE verification certificates must be issued by SANAS-accredited verification agencies.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded-3 p-3 h-100">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="pill-icon c-mfma me-2" style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;"><i class="bi bi-file-earmark-ruled-fill"></i></span>
+                                <strong>MFMA</strong>
+                            </div>
+                            <p class="small text-muted mb-0">Municipal Finance Management Act (Act 56 of 2003). Establishes financial management and governance requirements for municipalities.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded-3 p-3 h-100">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="pill-icon c-popia me-2" style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;"><i class="bi bi-lock-fill"></i></span>
+                                <strong>POPIA</strong>
+                            </div>
+                            <p class="small text-muted mb-0">Protection of Personal Information Act (Act 4 of 2013). All personal data processing complies with POPIA principles and data subject rights.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded-3 p-3 h-100">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="pill-icon c-scm me-2" style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;"><i class="bi bi-diagram-3-fill"></i></span>
+                                <strong>SCM Regulations</strong>
+                            </div>
+                            <p class="small text-muted mb-0">Municipal Supply Chain Management Regulations. System enforces Reg. 38(1)(g) measures to combat abuse in SCM processes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Capabilities -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-gear" style="color:#003366;"></i> System Capabilities
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-primary"><i class="bi bi-building"></i> Supplier / Vendor Vetting</h6>
+                        <ul class="small mb-4">
+                            <li>Company registration verification (CIPC)</li>
+                            <li>3-level directorship analysis (Active, Resigned, Suspended)</li>
+                            <li>Director state employee cross-reference (AGSA CAAT score)</li>
+                            <li>Spouse of director state employment check</li>
+                            <li>Judgment verification against company &amp; directors</li>
+                            <li>National Treasury restricted/blacklist check</li>
+                            <li>Automatic ongoing monitoring with alerts</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-info"><i class="bi bi-person-badge"></i> Employee Vetting</h6>
+                        <ul class="small mb-4">
+                            <li>Employee company registration check (CIPC)</li>
+                            <li>3-level directorship analysis for employee companies</li>
+                            <li>Property transfer verification</li>
+                            <li>Automatic ongoing monitoring with alerts</li>
+                        </ul>
+                        <h6 class="fw-bold text-secondary"><i class="bi bi-file-earmark-pdf"></i> Reporting</h6>
+                        <ul class="small mb-0">
+                            <li>Professional PDF report generation per vetting</li>
+                            <li>GREEN / AMBER / RED risk classification</li>
+                            <li>CAAT score (0&ndash;100) for audit alignment</li>
+                            <li>Full audit trail with history and timestamps</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Scoring -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-speedometer2" style="color:#003366;"></i> Risk Scoring Methodology
+            </div>
+            <div class="card-body">
+                <p class="small text-muted mb-3">
+                    Risk levels are determined by automated verification checks and aligned with the
+                    Auditor-General's CAAT methodology. Each vetting produces a CAAT score (0&ndash;100) and a risk classification:
+                </p>
+                <div class="row g-3 text-center">
+                    <div class="col-md-4">
+                        <div class="rounded-3 p-3" style="background: rgba(40,167,69,0.08); border: 1px solid rgba(40,167,69,0.2);">
+                            <span class="badge px-3 py-2 mb-2" style="background:#28a745; font-size:1rem;">GREEN</span>
+                            <p class="small mb-1"><strong>CAAT Score: 70&ndash;100</strong></p>
+                            <p class="small text-muted mb-0">No conflicts detected. All verification checks passed. Supplier/employee is cleared for procurement participation.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="rounded-3 p-3" style="background: rgba(255,193,7,0.08); border: 1px solid rgba(255,193,7,0.3);">
+                            <span class="badge px-3 py-2 mb-2" style="background:#ffc107; color:#212529; font-size:1rem;">AMBER</span>
+                            <p class="small mb-1"><strong>CAAT Score: 40&ndash;69</strong></p>
+                            <p class="small text-muted mb-0">Warnings detected. Potential conflict indicators require further review before proceeding with procurement.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="rounded-3 p-3" style="background: rgba(220,53,69,0.08); border: 1px solid rgba(220,53,69,0.2);">
+                            <span class="badge px-3 py-2 mb-2" style="background:#dc3545; font-size:1rem;">RED</span>
+                            <p class="small mb-1"><strong>CAAT Score: 0&ndash;39</strong></p>
+                            <p class="small text-muted mb-0">Critical conflicts found. State employee links, blacklisting, or serious irregularities. Procurement should not proceed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-telephone" style="color:#003366;"></i> Contact Information
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">Technical Enquiries</h6>
+                        <p class="small mb-1"><strong>Mr Themba Mbukushe</strong></p>
+                        <p class="small mb-1"><i class="bi bi-telephone"></i> 041 508 7035</p>
+                        <p class="small mb-0"><i class="bi bi-envelope"></i> tmbukushe@sbdm.co.za</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">SCM Enquiries</h6>
+                        <p class="small mb-1"><strong>Ms Khanyisile Notshulwana</strong></p>
+                        <p class="small mb-1"><i class="bi bi-telephone"></i> 041 508 7007</p>
+                        <p class="small mb-0"><i class="bi bi-envelope"></i> knotshulwana@sbdm.co.za</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="small text-muted">
+                    <strong>Sarah Baartman District Municipality</strong><br>
+                    32 Govan Mbeki Avenue, 4th Floor, Gqeberha (Port Elizabeth), 6001<br>
+                    <a href="https://sarahbaartman.co.za">www.sarahbaartman.co.za</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

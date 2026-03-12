@@ -1,0 +1,653 @@
+{% extends "base.html" %}
+{% block title %}Analytics - SBDM Vetting System{% endblock %}
+
+{% block content %}
+<!-- 1. PAGE HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-graph-up"></i> Conflict of Interest Analytics</h2>
+    <span class="text-muted">Data-driven vetting insights</span>
+</div>
+
+<!-- 2. FILTER BAR -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET" action="/analytics/" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label fw-semibold"><i class="bi bi-funnel"></i> Risk Level</label>
+                <select name="risk" class="form-select">
+                    <option value="all" {% if risk_filter == 'all' %}selected{% endif %}>All Risk Levels</option>
+                    <option value="GREEN" {% if risk_filter == 'GREEN' %}selected{% endif %}>GREEN</option>
+                    <option value="AMBER" {% if risk_filter == 'AMBER' %}selected{% endif %}>AMBER</option>
+                    <option value="RED" {% if risk_filter == 'RED' %}selected{% endif %}>RED</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold"><i class="bi bi-filter"></i> Type</label>
+                <select name="type" class="form-select">
+                    <option value="all" {% if type_filter == 'all' %}selected{% endif %}>All Types</option>
+                    <option value="supplier" {% if type_filter == 'supplier' %}selected{% endif %}>Supplier</option>
+                    <option value="employee" {% if type_filter == 'employee' %}selected{% endif %}>Employee</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold"><i class="bi bi-calendar-range"></i> Time Period</label>
+                <select name="days" class="form-select">
+                    <option value="30" {% if days == 30 %}selected{% endif %}>Last 30 Days</option>
+                    <option value="60" {% if days == 60 %}selected{% endif %}>Last 60 Days</option>
+                    <option value="90" {% if days == 90 %}selected{% endif %}>Last 90 Days</option>
+                    <option value="180" {% if days == 180 %}selected{% endif %}>Last 180 Days</option>
+                    <option value="365" {% if days == 365 %}selected{% endif %}>Last 365 Days</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i> Apply Filters
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 3. FILTERED VETTINGS TABLE -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+        <span>
+            <i class="bi bi-table"></i> Filtered Vettings
+            <span class="badge bg-secondary ms-1">{{ filtered_vettings|length }}</span>
+        </span>
+        <small class="text-muted">
+            {% if risk_filter != 'all' %}Risk: {{ risk_filter }} &middot; {% endif %}
+            {% if type_filter != 'all' %}Type: {{ type_filter }} &middot; {% endif %}
+            Last {{ days }} days
+        </small>
+    </div>
+    <div class="card-body p-0">
+        {% if filtered_vettings %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Entity</th>
+                        <th>Risk</th>
+                        <th>CAAT Score</th>
+                        <th>Summary</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for v in filtered_vettings %}
+                    <tr>
+                        <td><small class="text-muted">#VET-{{ '%04d' % v.id }}</small></td>
+                        <td>
+                            {% if v.request_type == 'supplier' %}
+                                <span class="badge bg-primary"><i class="bi bi-building"></i> Supplier</span>
+                            {% else %}
+                                <span class="badge bg-info"><i class="bi bi-person-badge"></i> Employee</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if v.supplier %}
+                                {{ v.supplier.company_name }}
+                            {% elif v.employee %}
+                                {{ v.employee.full_name }}
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if v.risk_level == 'GREEN' %}
+                                <span class="badge" style="background-color: #28a745;">GREEN</span>
+                            {% elif v.risk_level == 'AMBER' %}
+                                <span class="badge" style="background-color: #ffc107; color: #212529;">AMBER</span>
+                            {% elif v.risk_level == 'RED' %}
+                                <span class="badge" style="background-color: #dc3545;">RED</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ v.risk_level or 'N/A' }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if v.caat_score is not none %}
+                                <span class="fw-bold"
+                                      style="color: {% if v.caat_score >= 70 %}#28a745{% elif v.caat_score >= 40 %}#ffc107{% else %}#dc3545{% endif %};">
+                                    {{ v.caat_score }}
+                                </span>
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td><small>{{ (v.summary or '—')|truncate(60) }}</small></td>
+                        <td><small>{{ v.created_at.strftime('%Y-%m-%d %H:%M') }}</small></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-clipboard display-4"></i>
+            <p class="mt-2 mb-0">No vettings match the current filters.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if filtered_vettings %}
+<div class="text-muted small mb-3">
+    <i class="bi bi-info-circle"></i> Showing {{ filtered_vettings|length }} vetting(s) for the selected filters.
+</div>
+{% endif %}
+
+<!-- 4. CROSS-REFERENCE: CONFLICTS OF INTEREST -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold" style="border-bottom: 3px solid #003366;">
+        <i class="bi bi-diagram-3"></i> Cross-Reference: Conflicts of Interest
+    </div>
+    <div class="card-body p-0">
+        <!-- Nav Tabs -->
+        <ul class="nav nav-tabs px-3 pt-3" id="conflictTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="state-emp-tab" data-bs-toggle="tab" data-bs-target="#state-emp" type="button" role="tab">
+                    <i class="bi bi-person-exclamation"></i> State Employee Directors
+                    <span class="badge bg-danger ms-1">{{ state_employee_directors|length }}</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="spouse-tab" data-bs-toggle="tab" data-bs-target="#spouse" type="button" role="tab">
+                    <i class="bi bi-people"></i> Spouse Conflicts
+                    <span class="badge bg-danger ms-1">{{ spouse_conflict_directors|length }}</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="emp-dir-tab" data-bs-toggle="tab" data-bs-target="#emp-dir" type="button" role="tab">
+                    <i class="bi bi-briefcase"></i> Employee Directorships
+                    <span class="badge bg-danger ms-1">{{ employee_directorships|length }}</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="blacklist-tab" data-bs-toggle="tab" data-bs-target="#blacklist" type="button" role="tab">
+                    <i class="bi bi-slash-circle"></i> Blacklisted Suppliers
+                    <span class="badge bg-danger ms-1">{{ blacklisted_suppliers|length }}</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="judgments-tab" data-bs-toggle="tab" data-bs-target="#judgments" type="button" role="tab">
+                    <i class="bi bi-gavel"></i> Directors with Judgments
+                    <span class="badge bg-danger ms-1">{{ directors_with_judgments|length }}</span>
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content p-0" id="conflictTabsContent">
+
+            <!-- State Employee Directors -->
+            <div class="tab-pane fade show active" id="state-emp" role="tabpanel">
+                {% if state_employee_directors %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Director Name</th>
+                                <th>ID Number</th>
+                                <th>State Department</th>
+                                <th>Employee Number</th>
+                                <th>Company</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for d in state_employee_directors %}
+                            <tr>
+                                <td><i class="bi bi-person-exclamation text-danger"></i> {{ d.full_name }}</td>
+                                <td><code>{{ d.id_number }}</code></td>
+                                <td>{{ d.state_department or '—' }}</td>
+                                <td>{{ d.state_employee_number or '—' }}</td>
+                                <td>
+                                    {% if d.supplier %}
+                                        <i class="bi bi-building"></i> {{ d.supplier.company_name }}
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-check-circle display-6"></i>
+                    <p class="mt-2 mb-0">No state employee directors found.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Spouse Conflicts -->
+            <div class="tab-pane fade" id="spouse" role="tabpanel">
+                {% if spouse_conflict_directors %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Director Name</th>
+                                <th>Spouse Name</th>
+                                <th>Spouse Department</th>
+                                <th>Company</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for d in spouse_conflict_directors %}
+                            <tr>
+                                <td><i class="bi bi-people text-warning"></i> {{ d.full_name }}</td>
+                                <td>{{ d.spouse_name or '—' }}</td>
+                                <td>{{ d.spouse_department or '—' }}</td>
+                                <td>
+                                    {% if d.supplier %}
+                                        <i class="bi bi-building"></i> {{ d.supplier.company_name }}
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-check-circle display-6"></i>
+                    <p class="mt-2 mb-0">No spouse conflicts found.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Employee Directorships -->
+            <div class="tab-pane fade" id="emp-dir" role="tabpanel">
+                {% if employee_directorships %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Employee Name</th>
+                                <th>Department</th>
+                                <th>Company Name</th>
+                                <th>Registration No.</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ec in employee_directorships %}
+                            <tr>
+                                <td>
+                                    <i class="bi bi-briefcase text-danger"></i>
+                                    {% if ec.employee %}{{ ec.employee.full_name }}{% else %}—{% endif %}
+                                </td>
+                                <td>{% if ec.employee %}{{ ec.employee.department or '—' }}{% else %}—{% endif %}</td>
+                                <td><i class="bi bi-building"></i> {{ ec.company_name }}</td>
+                                <td><code>{{ ec.registration_number or '—' }}</code></td>
+                                <td><span class="badge bg-secondary">{{ ec.role or '—' }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-check-circle display-6"></i>
+                    <p class="mt-2 mb-0">No employee directorships found.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Blacklisted Suppliers -->
+            <div class="tab-pane fade" id="blacklist" role="tabpanel">
+                {% if blacklisted_suppliers %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Company Name</th>
+                                <th>Registration Number</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in blacklisted_suppliers %}
+                            <tr>
+                                <td><i class="bi bi-slash-circle text-danger"></i> {{ s.company_name }}</td>
+                                <td><code>{{ s.registration_number }}</code></td>
+                                <td><span class="badge" style="background-color: #dc3545;">BLACKLISTED</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-check-circle display-6"></i>
+                    <p class="mt-2 mb-0">No blacklisted suppliers found.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Directors with Judgments -->
+            <div class="tab-pane fade" id="judgments" role="tabpanel">
+                {% if directors_with_judgments %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Director Name</th>
+                                <th>Judgment Details</th>
+                                <th>Company</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for d in directors_with_judgments %}
+                            <tr>
+                                <td><i class="bi bi-gavel text-danger"></i> {{ d.full_name }}</td>
+                                <td>{{ d.judgment_details or '—' }}</td>
+                                <td>
+                                    {% if d.supplier %}
+                                        <i class="bi bi-building"></i> {{ d.supplier.company_name }}
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-check-circle display-6"></i>
+                    <p class="mt-2 mb-0">No directors with judgments found.</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- 5. TOP STATS ROW -->
+<div class="row g-3 mb-4">
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 text-primary mb-2">
+                    <i class="bi bi-building"></i>
+                </div>
+                <h3 class="fw-bold mb-0">{{ total_suppliers }}</h3>
+                <p class="text-muted mb-0">Total Suppliers</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 text-info mb-2">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+                <h3 class="fw-bold mb-0">{{ total_employees }}</h3>
+                <p class="text-muted mb-0">Total Employees</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 text-secondary mb-2">
+                    <i class="bi bi-clipboard-check"></i>
+                </div>
+                <h3 class="fw-bold mb-0">{{ total_vettings }}</h3>
+                <p class="text-muted mb-0">Total Vettings</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 mb-2"
+                     style="color: {% if avg_caat >= 70 %}#28a745{% elif avg_caat >= 40 %}#ffc107{% else %}#dc3545{% endif %};">
+                    <i class="bi bi-speedometer"></i>
+                </div>
+                <h3 class="fw-bold mb-0"
+                    style="color: {% if avg_caat >= 70 %}#28a745{% elif avg_caat >= 40 %}#ffc107{% else %}#dc3545{% endif %};">
+                    {{ avg_caat }}
+                </h3>
+                <p class="text-muted mb-0">Avg CAAT Score</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 text-warning mb-2">
+                    <i class="bi bi-bell"></i>
+                </div>
+                <h3 class="fw-bold mb-0">{{ total_alerts }}</h3>
+                <p class="text-muted mb-0">Total Alerts</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 text-danger mb-2">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <h3 class="fw-bold mb-0">{{ unresolved_alerts }}</h3>
+                <p class="text-muted mb-0">Unresolved Alerts</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 4. RISK DISTRIBUTION -->
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-building"></i> Supplier Risk Distribution
+            </div>
+            <div class="card-body">
+                {% set s_total = supplier_risk.GREEN + supplier_risk.AMBER + supplier_risk.RED %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span><span class="badge" style="background-color: #28a745;">GREEN</span></span>
+                        <span class="fw-bold">{{ supplier_risk.GREEN }}</span>
+                    </div>
+                    <div class="progress" style="height: 12px;">
+                        <div class="progress-bar" role="progressbar"
+                             style="width: {% if s_total > 0 %}{{ (supplier_risk.GREEN / s_total * 100)|round(1) }}%{% else %}0%{% endif %}; background-color: #28a745;">
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span><span class="badge" style="background-color: #ffc107; color: #212529;">AMBER</span></span>
+                        <span class="fw-bold">{{ supplier_risk.AMBER }}</span>
+                    </div>
+                    <div class="progress" style="height: 12px;">
+                        <div class="progress-bar" role="progressbar"
+                             style="width: {% if s_total > 0 %}{{ (supplier_risk.AMBER / s_total * 100)|round(1) }}%{% else %}0%{% endif %}; background-color: #ffc107;">
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-0">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span><span class="badge" style="background-color: #dc3545;">RED</span></span>
+                        <span class="fw-bold">{{ supplier_risk.RED }}</span>
+                    </div>
+                    <div class="progress" style="height: 12px;">
+                        <div class="progress-bar" role="progressbar"
+                             style="width: {% if s_total > 0 %}{{ (supplier_risk.RED / s_total * 100)|round(1) }}%{% else %}0%{% endif %}; background-color: #dc3545;">
+                        </div>
+                    </div>
+                </div>
+                {% if s_total > 0 %}
+                <div class="text-muted small mt-2 text-end">Total: {{ s_total }} suppliers</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-person-badge"></i> Employee Risk Distribution
+            </div>
+            <div class="card-body">
+                {% set e_total = employee_risk.GREEN + employee_risk.AMBER + employee_risk.RED %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span><span class="badge" style="background-color: #28a745;">GREEN</span></span>
+                        <span class="fw-bold">{{ employee_risk.GREEN }}</span>
+                    </div>
+                    <div class="progress" style="height: 12px;">
+                        <div class="progress-bar" role="progressbar"
+                             style="width: {% if e_total > 0 %}{{ (employee_risk.GREEN / e_total * 100)|round(1) }}%{% else %}0%{% endif %}; background-color: #28a745;">
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span><span class="badge" style="background-color: #ffc107; color: #212529;">AMBER</span></span>
+                        <span class="fw-bold">{{ employee_risk.AMBER }}</span>
+                    </div>
+                    <div class="progress" style="height: 12px;">
+                        <div class="progress-bar" role="progressbar"
+                             style="width: {% if e_total > 0 %}{{ (employee_risk.AMBER / e_total * 100)|round(1) }}%{% else %}0%{% endif %}; background-color: #ffc107;">
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-0">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span><span class="badge" style="background-color: #dc3545;">RED</span></span>
+                        <span class="fw-bold">{{ employee_risk.RED }}</span>
+                    </div>
+                    <div class="progress" style="height: 12px;">
+                        <div class="progress-bar" role="progressbar"
+                             style="width: {% if e_total > 0 %}{{ (employee_risk.RED / e_total * 100)|round(1) }}%{% else %}0%{% endif %}; background-color: #dc3545;">
+                        </div>
+                    </div>
+                </div>
+                {% if e_total > 0 %}
+                <div class="text-muted small mt-2 text-end">Total: {{ e_total }} employees</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 5. CAAT SCORE DISTRIBUTION -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-bar-chart"></i> CAAT Score Distribution
+    </div>
+    <div class="card-body">
+        <div class="row text-center g-3">
+            <div class="col-md-4">
+                <div class="rounded-3 p-4" style="background-color: rgba(220,53,69,0.1);">
+                    <h3 class="fw-bold mb-2" style="color: #dc3545;">{{ caat_buckets['0-39 (RED)'] }}</h3>
+                    <span class="badge fs-6" style="background-color: #dc3545;">0 - 39 (RED)</span>
+                    <p class="text-muted small mt-2 mb-0">High risk / Non-compliant</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="rounded-3 p-4" style="background-color: rgba(255,193,7,0.1);">
+                    <h3 class="fw-bold mb-2" style="color: #ffc107;">{{ caat_buckets['40-69 (AMBER)'] }}</h3>
+                    <span class="badge fs-6" style="background-color: #ffc107; color: #212529;">40 - 69 (AMBER)</span>
+                    <p class="text-muted small mt-2 mb-0">Medium risk / Requires review</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="rounded-3 p-4" style="background-color: rgba(40,167,69,0.1);">
+                    <h3 class="fw-bold mb-2" style="color: #28a745;">{{ caat_buckets['70-100 (GREEN)'] }}</h3>
+                    <span class="badge fs-6" style="background-color: #28a745;">70 - 100 (GREEN)</span>
+                    <p class="text-muted small mt-2 mb-0">Low risk / Compliant</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 7. ALERT BREAKDOWN & CRITICAL ALERTS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-pie-chart"></i> Alert Breakdown by Type
+            </div>
+            <div class="card-body">
+                {% if alert_types %}
+                <ul class="list-group list-group-flush">
+                    {% for atype, count in alert_types.items() %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span><i class="bi bi-dot"></i> {{ atype }}</span>
+                        <span class="badge bg-primary rounded-pill">{{ count }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-bell-slash display-6"></i>
+                    <p class="mt-2 mb-0">No alerts recorded.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-exclamation-octagon"></i> Critical & High Severity Alerts</span>
+                <a href="/alerts/" class="btn btn-sm btn-outline-danger">View All Alerts</a>
+            </div>
+            <div class="card-body p-0">
+                {% if critical_alerts %}
+                <div class="list-group list-group-flush">
+                    {% for alert in critical_alerts %}
+                    <div class="list-group-item border-start border-4 py-3
+                        {% if alert.severity == 'CRITICAL' %} border-danger
+                        {% elif alert.severity == 'HIGH' %} border-warning
+                        {% else %} border-secondary{% endif %}">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center mb-1">
+                                    <span class="badge me-2
+                                        {% if alert.severity == 'CRITICAL' %}bg-danger
+                                        {% elif alert.severity == 'HIGH' %}bg-warning text-dark
+                                        {% else %}bg-secondary{% endif %}">
+                                        {% if alert.severity == 'CRITICAL' %}<i class="bi bi-exclamation-octagon"></i>
+                                        {% elif alert.severity == 'HIGH' %}<i class="bi bi-exclamation-triangle"></i>
+                                        {% endif %}
+                                        {{ alert.severity }}
+                                    </span>
+                                    <strong>{{ alert.title }}</strong>
+                                </div>
+                                <p class="mb-1 text-muted small">{{ alert.description|truncate(120) }}</p>
+                                <div class="small text-muted">
+                                    <i class="bi bi-link-45deg"></i> {{ alert.entity_name or '—' }}
+                                    &nbsp;&middot;&nbsp;
+                                    <i class="bi bi-clock"></i> {{ alert.created_at.strftime('%Y-%m-%d %H:%M') }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="bi bi-shield-check display-6"></i>
+                    <p class="mt-2 mb-0">No critical or high severity alerts.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

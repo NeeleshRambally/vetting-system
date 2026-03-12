@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Supplier Vetting - SBDM Vetting System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex align-items-center mb-4">
+            <a href="/" class="btn btn-outline-secondary btn-sm me-3"><i class="bi bi-arrow-left"></i> Back</a>
+            <h2 class="mb-0"><i class="bi bi-building"></i> Supplier Vetting</h2>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> <strong>Error:</strong> {{ error }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endif %}
+
+        <!-- Vetting Form -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-primary text-white fw-semibold">
+                <i class="bi bi-search"></i> New Supplier Check
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3">
+                    Enter the company registration number to perform a comprehensive vetting check. The system will verify
+                    CIPC registration, check blacklist databases, perform director screening, and assess conflict of interest risks.
+                </p>
+                <form method="POST" action="/suppliers/vet" id="supplierVetForm">
+                    <div class="mb-3">
+                        <label for="registration_number" class="form-label fw-semibold">
+                            <i class="bi bi-hash"></i> Company Registration Number
+                        </label>
+                        <input type="text" class="form-control form-control-lg" id="registration_number"
+                               name="registration_number" placeholder="e.g. 2015/123456/07"
+                               required pattern="\d{4}/\d{6}/\d{2}"
+                               title="Format: YYYY/NNNNNN/NN (e.g. 2015/123456/07)">
+                        <div class="form-text">Format: YYYY/NNNNNN/NN (e.g. 2015/123456/07)</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-shield-check"></i> Run Vetting Check
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- What Gets Checked -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-list-check"></i> What Gets Checked
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> CIPC Company Registration Verification
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> National Treasury Blacklist Check
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> Director & Shareholder Screening
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> Court Judgments & Litigation
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> Municipal Employee Conflict of Interest
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle-fill text-success"></i> CAAT Risk Score Calculation
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Registration Numbers -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light fw-semibold">
+                <i class="bi bi-info-circle"></i> Sample Registration Numbers (Demo)
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-3">
+                    Use the following sample registration numbers to test different vetting scenarios:
+                </p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Registration Number</th>
+                                <th>Expected Result</th>
+                                <th>Risk Level</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>2015/123456/07</code></td>
+                                <td>Clean company - no issues found</td>
+                                <td><span class="badge" style="background-color: #28a745;">GREEN</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="document.getElementById('registration_number').value='2015/123456/07'">
+                                        <i class="bi bi-clipboard"></i> Use
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>2012/333444/07</code></td>
+                                <td>Blacklisted with court judgments</td>
+                                <td><span class="badge" style="background-color: #dc3545;">RED</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="document.getElementById('registration_number').value='2012/333444/07'">
+                                        <i class="bi bi-clipboard"></i> Use
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>2020/555666/07</code></td>
+                                <td>Spouse conflict of interest detected</td>
+                                <td><span class="badge" style="background-color: #ffc107; color: #212529;">AMBER</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="document.getElementById('registration_number').value='2020/555666/07'">
+                                        <i class="bi bi-clipboard"></i> Use
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

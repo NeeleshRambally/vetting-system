@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+{% block title %}Vetting Results - SBDM Vetting System{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+    <a href="/history/" class="btn btn-outline-secondary btn-sm me-3"><i class="bi bi-arrow-left"></i> Back to History</a>
+    <h2 class="mb-0"><i class="bi bi-clipboard-data"></i> Vetting Results</h2>
+</div>
+
+<!-- Header Summary Card -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-md-4">
+                <h5 class="text-muted mb-1">
+                    {% if entity_type == 'supplier' %}
+                        <i class="bi bi-building"></i> Supplier Vetting
+                    {% else %}
+                        <i class="bi bi-person-badge"></i> Employee Vetting
+                    {% endif %}
+                </h5>
+                {% if entity_type == 'supplier' and supplier %}
+                    <h3 class="fw-bold mb-1">{{ supplier.company_name }}</h3>
+                    <p class="text-muted mb-0">
+                        <i class="bi bi-hash"></i> {{ supplier.registration_number }}
+                        {% if supplier.company_status %}
+                            <span class="badge ms-1
+                                {% if supplier.company_status == 'Active' %}bg-success
+                                {% elif supplier.company_status == 'Deregistered' %}bg-danger
+                                {% else %}bg-secondary{% endif %}">
+                                {{ supplier.company_status }}
+                            </span>
+                        {% endif %}
+                    </p>
+                {% elif entity_type == 'employee' and employee %}
+                    <h3 class="fw-bold mb-1">{{ employee.full_name }}</h3>
+                    <p class="text-muted mb-0">
+                        <i class="bi bi-person-vcard"></i> {{ employee.id_number }}
+                        {% if employee.department %}
+                            <br><i class="bi bi-diagram-3"></i> {{ employee.department }}
+                        {% endif %}
+                    </p>
+                {% endif %}
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="d-inline-block p-3 rounded-3
+                    {% if vetting.risk_level == 'GREEN' %}" style="background-color: rgba(40,167,69,0.1);">
+                    <h6 class="text-muted mb-1">Risk Level</h6>
+                    <span class="badge fs-5 px-4 py-2" style="background-color: #28a745;">
+                        <i class="bi bi-check-circle"></i> GREEN
+                    </span>
+                    {% elif vetting.risk_level == 'AMBER' %}" style="background-color: rgba(255,193,7,0.1);">
+                    <h6 class="text-muted mb-1">Risk Level</h6>
+                    <span class="badge fs-5 px-4 py-2" style="background-color: #ffc107; color: #212529;">
+                        <i class="bi bi-exclamation-triangle"></i> AMBER
+                    </span>
+                    {% elif vetting.risk_level == 'RED' %}" style="background-color: rgba(220,53,69,0.1);">
+                    <h6 class="text-muted mb-1">Risk Level</h6>
+                    <span class="badge fs-5 px-4 py-2" style="background-color: #dc3545;">
+                        <i class="bi bi-x-octagon"></i> RED
+                    </span>
+                    {% else %}" style="background-color: rgba(108,117,125,0.1);">
+                    <h6 class="text-muted mb-1">Risk Level</h6>
+                    <span class="badge fs-5 px-4 py-2 bg-secondary">
+                        <i class="bi bi-question-circle"></i> {{ vetting.risk_level or 'PENDING' }}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="d-inline-block p-3 rounded-3" style="background-color: rgba(13,110,253,0.1);">
+                    <h6 class="text-muted mb-1">CAAT Score</h6>
+                    <span class="display-5 fw-bold
+                        {% if vetting.caat_score is not none %}
+                            {% if vetting.caat_score <= 30 %}text-success
+                            {% elif vetting.caat_score <= 60 %}text-warning
+                            {% else %}text-danger{% endif %}
+                        {% else %}text-secondary{% endif %}">
+                        {% if vetting.caat_score is not none %}{{ vetting.caat_score }}{% else %}—{% endif %}
+                    </span>
+                    <span class="text-muted">/100</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vetting Metadata -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center h-100">
+            <div class="card-body py-3">
+                <small class="text-muted d-block">Vetting ID</small>
+                <strong class="small">VET-{{ '%04d' % vetting.id }}</strong>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center h-100">
+            <div class="card-body py-3">
+                <small class="text-muted d-block">Status</small>
+                {% if vetting.status == 'completed' %}
+                    <span class="badge bg-success"><i class="bi bi-check-circle"></i> Completed</span>
+                {% elif vetting.status == 'pending' %}
+                    <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Pending</span>
+                {% elif vetting.status == 'failed' %}
+                    <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Failed</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ vetting.status }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center h-100">
+            <div class="card-body py-3">
+                <small class="text-muted d-block">Submitted</small>
+                <strong>{{ vetting.created_at.strftime('%Y-%m-%d %H:%M') }}</strong>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm text-center h-100">
+            <div class="card-body py-3">
+                <small class="text-muted d-block">Completed</small>
+                <strong>{% if vetting.completed_at %}{{ vetting.completed_at.strftime('%Y-%m-%d %H:%M') }}{% else %}—{% endif %}</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Summary -->
+{% if vetting.summary %}
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-card-text"></i> Summary
+    </div>
+    <div class="card-body">
+        <p class="mb-0">{{ vetting.summary }}</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Directors (Supplier only) -->
+{% if entity_type == 'supplier' and supplier and supplier.directors %}
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-people"></i> Directors / Shareholders
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Director Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for director in supplier.directors %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><i class="bi bi-person"></i> {{ director }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Check Results -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-shield-check"></i> Detailed Check Results
+    </div>
+    <div class="card-body">
+        {% if results %}
+        <div class="row g-3">
+            {% for result in results %}
+            <div class="col-md-6">
+                <div class="card h-100 border-start border-4
+                    {% if result.check_status == 'PASS' or result.check_status == 'CLEAR' %}border-success
+                    {% elif result.check_status == 'WARNING' or result.check_status == 'REVIEW' %}border-warning
+                    {% elif result.check_status == 'FAIL' or result.check_status == 'FLAGGED' or result.check_status == 'FOUND' %}border-danger
+                    {% else %}border-secondary{% endif %}">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="card-title fw-bold mb-0">
+                                {% if 'CIPC' in result.check_type or 'registration' in result.check_type|lower %}
+                                    <i class="bi bi-building-check"></i>
+                                {% elif 'blacklist' in result.check_type|lower %}
+                                    <i class="bi bi-shield-x"></i>
+                                {% elif 'director' in result.check_type|lower %}
+                                    <i class="bi bi-people"></i>
+                                {% elif 'judgment' in result.check_type|lower or 'court' in result.check_type|lower %}
+                                    <i class="bi bi-bank"></i>
+                                {% elif 'conflict' in result.check_type|lower %}
+                                    <i class="bi bi-exclamation-diamond"></i>
+                                {% elif 'company' in result.check_type|lower %}
+                                    <i class="bi bi-briefcase"></i>
+                                {% elif 'property' in result.check_type|lower %}
+                                    <i class="bi bi-house"></i>
+                                {% elif 'financial' in result.check_type|lower %}
+                                    <i class="bi bi-cash-stack"></i>
+                                {% else %}
+                                    <i class="bi bi-clipboard-check"></i>
+                                {% endif %}
+                                {{ result.check_type }}
+                            </h6>
+                            <span class="badge
+                                {% if result.check_status == 'PASS' or result.check_status == 'CLEAR' %}bg-success
+                                {% elif result.check_status == 'WARNING' or result.check_status == 'REVIEW' %}bg-warning text-dark
+                                {% elif result.check_status == 'FAIL' or result.check_status == 'FLAGGED' or result.check_status == 'FOUND' %}bg-danger
+                                {% else %}bg-secondary{% endif %}">
+                                {% if result.check_status == 'PASS' or result.check_status == 'CLEAR' %}
+                                    <i class="bi bi-check-circle"></i>
+                                {% elif result.check_status == 'WARNING' or result.check_status == 'REVIEW' %}
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                {% elif result.check_status == 'FAIL' or result.check_status == 'FLAGGED' or result.check_status == 'FOUND' %}
+                                    <i class="bi bi-x-circle"></i>
+                                {% else %}
+                                    <i class="bi bi-dash-circle"></i>
+                                {% endif %}
+                                {{ result.check_status }}
+                            </span>
+                        </div>
+                        {% if result.details %}
+                            {% if result.details is mapping %}
+                                <ul class="list-unstyled small mb-0">
+                                    {% for key, value in result.details.items() %}
+                                    <li class="mb-1">
+                                        <strong>{{ key|replace('_', ' ')|title }}:</strong>
+                                        {% if value is iterable and value is not string %}
+                                            <ul class="mb-0">
+                                                {% for item in value %}
+                                                <li>{{ item }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% else %}
+                                            {{ value }}
+                                        {% endif %}
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="small text-muted mb-0">{{ result.details }}</p>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-4 text-muted">
+            <i class="bi bi-hourglass-split display-4"></i>
+            <p class="mt-2">Check results are not yet available. Please check back later.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Actions -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body d-flex flex-wrap gap-2">
+        <a href="/reports/download/{{ vetting.id }}" class="btn btn-danger">
+            <i class="bi bi-file-earmark-pdf"></i> Download PDF Report
+        </a>
+        {% if entity_type == 'supplier' %}
+            <a href="/suppliers/vet" class="btn btn-primary">
+                <i class="bi bi-building"></i> Vet Another Supplier
+            </a>
+        {% else %}
+            <a href="/employees/vet" class="btn btn-info text-white">
+                <i class="bi bi-person-badge"></i> Vet Another Employee
+            </a>
+        {% endif %}
+        <a href="/history/" class="btn btn-outline-secondary">
+            <i class="bi bi-clock-history"></i> View History
+        </a>
+    </div>
+</div>
+{% endblock %}

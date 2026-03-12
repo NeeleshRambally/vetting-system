@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Suppliers - SBDM Vetting System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-building"></i> Suppliers</h2>
+    <a href="/suppliers/vet" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Vet New Supplier
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        {% if suppliers %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Company Name</th>
+                        <th>Registration No.</th>
+                        <th>Status</th>
+                        <th>Risk Level</th>
+                        <th>Blacklisted</th>
+                        <th>Last Updated</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in suppliers %}
+                    <tr>
+                        <td>
+                            <i class="bi bi-building text-primary"></i>
+                            <strong>{{ s.company_name }}</strong>
+                        </td>
+                        <td><code>{{ s.registration_number }}</code></td>
+                        <td>
+                            {% if s.company_status == 'Active' %}
+                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> Active</span>
+                            {% elif s.company_status == 'Deregistered' %}
+                                <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Deregistered</span>
+                            {% elif s.company_status %}
+                                <span class="badge bg-secondary">{{ s.company_status }}</span>
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if s.risk_level == 'GREEN' %}
+                                <span class="badge" style="background-color: #28a745;">
+                                    <i class="bi bi-check-circle"></i> GREEN
+                                </span>
+                            {% elif s.risk_level == 'AMBER' %}
+                                <span class="badge" style="background-color: #ffc107; color: #212529;">
+                                    <i class="bi bi-exclamation-triangle"></i> AMBER
+                                </span>
+                            {% elif s.risk_level == 'RED' %}
+                                <span class="badge" style="background-color: #dc3545;">
+                                    <i class="bi bi-x-octagon"></i> RED
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ s.risk_level or 'N/A' }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if s.is_blacklisted %}
+                                <span class="badge bg-danger"><i class="bi bi-shield-x"></i> Yes</span>
+                            {% else %}
+                                <span class="badge bg-success"><i class="bi bi-shield-check"></i> No</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <small class="text-muted">
+                                {% if s.updated_at %}
+                                    {{ s.updated_at.strftime('%Y-%m-%d %H:%M') }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </small>
+                        </td>
+                        <td class="text-end">
+                            <form method="POST" action="/suppliers/vet" class="d-inline">
+                                <input type="hidden" name="registration_number" value="{{ s.registration_number }}">
+                                <button type="submit" class="btn btn-sm btn-outline-primary" title="Re-vet Supplier">
+                                    <i class="bi bi-arrow-repeat"></i> Re-vet
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-building display-1"></i>
+            <h5 class="mt-3">No suppliers found</h5>
+            <p>Start by vetting a new supplier.</p>
+            <a href="/suppliers/vet" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Vet New Supplier
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if suppliers %}
+<div class="mt-3 text-muted small">
+    <i class="bi bi-info-circle"></i> Showing {{ suppliers|length }} supplier(s).
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Alerts - SBDM Vetting System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-bell"></i> Alerts</h2>
+    <div>
+        {% if stats.unresolved > 0 %}
+        <span class="badge bg-warning text-dark fs-6 me-2">
+            <i class="bi bi-exclamation-triangle"></i> {{ stats.unresolved }} Unresolved
+        </span>
+        {% endif %}
+        {% if stats.unread > 0 %}
+        <span class="badge bg-primary fs-6">
+            <i class="bi bi-envelope"></i> {{ stats.unread }} Unread
+        </span>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Alert Stats -->
+<div class="row g-3 mb-4">
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm text-center h-100">
+            <div class="card-body py-3">
+                <h4 class="fw-bold mb-0">{{ stats.total }}</h4>
+                <small class="text-muted">Total Alerts</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm text-center h-100">
+            <div class="card-body py-3">
+                <h4 class="fw-bold text-primary mb-0">{{ stats.unread }}</h4>
+                <small class="text-muted">Unread</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card border-0 shadow-sm text-center h-100">
+            <div class="card-body py-3">
+                <h4 class="fw-bold text-warning mb-0">{{ stats.unresolved }}</h4>
+                <small class="text-muted">Unresolved</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-1-5 col">
+        <div class="card border-0 shadow-sm text-center h-100 border-top border-3 border-danger">
+            <div class="card-body py-3">
+                <h4 class="fw-bold text-danger mb-0">{{ stats.critical }}</h4>
+                <small class="text-muted">Critical</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-1-5 col">
+        <div class="card border-0 shadow-sm text-center h-100 border-top border-3 border-warning">
+            <div class="card-body py-3">
+                <h4 class="fw-bold text-warning mb-0">{{ stats.high }}</h4>
+                <small class="text-muted">High</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-1-5 col">
+        <div class="card border-0 shadow-sm text-center h-100 border-top border-3 border-info">
+            <div class="card-body py-3">
+                <h4 class="fw-bold text-info mb-0">{{ stats.medium }}</h4>
+                <small class="text-muted">Medium</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-1-5 col">
+        <div class="card border-0 shadow-sm text-center h-100 border-top border-3 border-secondary">
+            <div class="card-body py-3">
+                <h4 class="fw-bold text-secondary mb-0">{{ stats.low }}</h4>
+                <small class="text-muted">Low</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alerts List -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-list-ul"></i> All Alerts
+    </div>
+    <div class="card-body p-0">
+        {% if alerts %}
+        <div class="list-group list-group-flush">
+            {% for alert in alerts %}
+            <div class="list-group-item border-start border-4 py-3
+                {% if alert.severity == 'CRITICAL' %} border-danger {% if not alert.is_read %}bg-danger bg-opacity-10{% endif %}
+                {% elif alert.severity == 'HIGH' %} border-warning {% if not alert.is_read %}bg-warning bg-opacity-10{% endif %}
+                {% elif alert.severity == 'MEDIUM' %} border-info {% if not alert.is_read %}bg-info bg-opacity-10{% endif %}
+                {% else %} border-secondary{% endif %}">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center mb-1">
+                            <!-- Severity Badge -->
+                            <span class="badge me-2
+                                {% if alert.severity == 'CRITICAL' %}bg-danger
+                                {% elif alert.severity == 'HIGH' %}bg-warning text-dark
+                                {% elif alert.severity == 'MEDIUM' %}bg-info
+                                {% else %}bg-secondary{% endif %}">
+                                {% if alert.severity == 'CRITICAL' %}<i class="bi bi-exclamation-octagon"></i>
+                                {% elif alert.severity == 'HIGH' %}<i class="bi bi-exclamation-triangle"></i>
+                                {% elif alert.severity == 'MEDIUM' %}<i class="bi bi-info-circle"></i>
+                                {% else %}<i class="bi bi-dash-circle"></i>{% endif %}
+                                {{ alert.severity }}
+                            </span>
+
+                            <!-- Alert Type Badge -->
+                            <span class="badge bg-outline-dark border text-dark me-2">{{ alert.alert_type }}</span>
+
+                            <!-- Unread Indicator -->
+                            {% if not alert.is_read %}
+                                <span class="badge bg-primary"><i class="bi bi-envelope"></i> New</span>
+                            {% endif %}
+
+                            <!-- Resolved Indicator -->
+                            {% if alert.is_resolved %}
+                                <span class="badge bg-success ms-1"><i class="bi bi-check-circle"></i> Resolved</span>
+                            {% endif %}
+                        </div>
+
+                        <h6 class="fw-bold mb-1">{{ alert.title }}</h6>
+                        <p class="mb-1 text-muted small">{{ alert.description }}</p>
+
+                        <div class="mt-2 small">
+                            {% if alert.entity_type %}
+                                <span class="text-muted me-3">
+                                    {% if alert.entity_type == 'supplier' %}
+                                        <i class="bi bi-building"></i>
+                                    {% else %}
+                                        <i class="bi bi-person-badge"></i>
+                                    {% endif %}
+                                    {{ alert.entity_type|title }}: <strong>{{ alert.entity_name or '—' }}</strong>
+                                </span>
+                            {% endif %}
+                            <span class="text-muted">
+                                <i class="bi bi-clock"></i> {{ alert.created_at.strftime('%Y-%m-%d %H:%M') }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="ms-3 text-end">
+                        {% if not alert.is_resolved %}
+                        <form method="POST" action="/alerts/resolve/{{ alert.id }}" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-success" title="Mark as Resolved">
+                                <i class="bi bi-check-lg"></i> Resolve
+                            </button>
+                        </form>
+                        {% else %}
+                        <span class="text-success small"><i class="bi bi-check-circle-fill"></i> Resolved</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-bell-slash display-1"></i>
+            <h5 class="mt-3">No alerts</h5>
+            <p>There are no alerts at this time. Alerts are generated automatically when vetting checks identify risks.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if alerts %}
+<div class="mt-3 text-muted small">
+    <i class="bi bi-info-circle"></i> Showing {{ alerts|length }} alert(s).
+</div>
+{% endif %}
+{% endblock %}
